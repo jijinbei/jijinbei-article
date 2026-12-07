@@ -9,6 +9,11 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
+    remarkRehype: {
+      footnoteLabel: '脚注',
+      footnoteLabelTagName: 'h2',
+      footnoteBackLabel: (i) => `本文の参照 ${i + 1} に戻る`,
+    },
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
 });

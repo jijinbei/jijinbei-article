@@ -29,4 +29,31 @@ const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURICompone
       </p>
     </aside>
   </article>
+  <script is:inline>
+    // 脚注番号にマウスを乗せると内容をポップアップ表示 (クリックで脚注へ移動)
+    const pop = document.createElement('div');
+    pop.className = 'fn-pop';
+    pop.hidden = true;
+    document.body.append(pop);
+    for (const a of document.querySelectorAll('a[data-footnote-ref]')) {
+      const show = () => {
+        const li = document.getElementById(decodeURIComponent(a.hash.slice(1))) || document.querySelector(a.hash);
+        if (!li) return;
+        const c = li.cloneNode(true);
+        c.querySelectorAll('.data-footnote-backref').forEach((b) => b.remove());
+        pop.innerHTML = c.innerHTML;
+        pop.hidden = false;
+        const r = a.getBoundingClientRect();
+        const left = Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12);
+        pop.style.left = Math.max(12, left) + 'px';
+        pop.style.top = r.bottom + scrollY + 8 + 'px';
+      };
+      const hide = () => { pop.hidden = true; };
+      a.addEventListener('mouseenter', show);
+      a.addEventListener('focus', show);
+      a.addEventListener('mouseleave', hide);
+      a.addEventListener('blur', hide);
+      a.addEventListener('click', hide);
+    }
+  </script>
 </Base>

@@ -56,7 +56,6 @@ article th, article td { border: 1px solid var(--line); padding: 6px 12px; }
 article .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 article .msg { background: var(--msg-bg); border-left: 4px solid var(--msg-line); padding: 4px 16px; border-radius: 6px; margin: 1.5em 0; }
 article .msg.alert { background: var(--alert-bg); border-left-color: var(--alert-line); }
-article .footnotes { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 3em; }
 
 .theme-toggle { background: none; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); cursor: pointer; padding: 8px; display: inline-flex; }
 .theme-toggle svg { width: 24px; height: 24px; }
@@ -85,3 +84,19 @@ article .contribute .sep { margin: 0 .5em; }
   .post-list li { grid-template-columns: 1fr; gap: 12px; }
 }
 footer a { color: var(--muted); }
+
+/* 脚注 */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+article [id] { scroll-margin-top: 24px; }
+article sup a[data-footnote-ref] { text-decoration: none; font-weight: 600; padding: 0 2px; }
+article sup a[data-footnote-ref]::before { content: "["; }
+article sup a[data-footnote-ref]::after { content: "]"; }
+article .footnotes { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 3em; }
+article .footnotes h2.sr-only { font-size: 1rem; margin: 1.2em 0 .4em; color: var(--fg); }
+article .footnotes li { padding: 2px 8px; border-radius: 6px; transition: background-color .6s; }
+article .footnotes li:target, article sup:has(a:target) { background: var(--msg-bg); }
+article .data-footnote-backref { text-decoration: none; margin-left: 4px; }
+.fn-pop { position: absolute; z-index: 10; max-width: min(420px, 90vw); padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--fg); font-size: .88rem; line-height: 1.7; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.fn-pop p { margin: 0; }
