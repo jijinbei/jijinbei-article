@@ -1,7 +1,7 @@
 ---
 title: "組み込みRust入門"
 date: 2024-12-18
-image: "/images/embedded_rust/cover.jpg"
+image: "/images/embedded_rust/cover.png"
 tags: ["rust","embedded","raspberrypipico"]
 ---
 # はじめに
