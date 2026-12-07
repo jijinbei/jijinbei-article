@@ -4,6 +4,13 @@ import math, base64, pathlib
 OUT = pathlib.Path(__file__).parent
 PUB = pathlib.Path.home() / 'jijinbei-article/public/images'
 W, H = 1200, 675
+LOGOS = pathlib.Path(__file__).parent / 'logos'
+
+
+def inner(name, color=None):
+    t = (LOGOS / name).read_text()
+    t = t[t.index('>', t.index('<svg')) + 1:t.rindex('</svg>')]
+    return t.replace('currentColor', color) if color else t
 
 
 def b64(p):
@@ -48,7 +55,7 @@ gear = (
     '<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%">'
     '<feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter></defs>'
     f'<circle cx="{gx}" cy="{gy}" r="{gr * 1.12}" fill="#fff" opacity=".92" filter="url(#sh)"/>'
-    + rust_gear(gx, gy, gr, '#000'))
+    + f'<g transform="translate({gx - gr},{gy - gr}) scale({2 * gr / 144})">{inner("rust.svg")}</g>')
 write('embedded-rust', photo + gear)
 
 # ---- 2. Typst と生成AI: Typst と脳をつなぐ ----
@@ -75,7 +82,7 @@ body2 = (
     f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
     # Typst タイル
     f'<rect x="{lx - 170}" y="{cy - 170}" width="340" height="340" rx="56" fill="#fff" filter="url(#sh2)"/>'
-    f'<text x="{lx}" y="{cy + 38}" font-family="DejaVu Sans" font-weight="bold" font-size="104" text-anchor="middle" fill="#239dad">typst</text>'
+    f'<g transform="translate({lx - 140},{cy - 54}) scale({280 / 91})">{inner("typst.svg", "#239dad")}</g>'
     # つなぐ線
     + dots +
     f'<path d="M{rx - 215},{cy - 26} l26,26 -26,26" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -87,17 +94,10 @@ body2 = (
 )
 write('typst-emoji-list', body2)
 
-# ---- 3. Office x Typst ----
+# ---- 3. OfficeでTypst: 拡張機能のアイコンをそのまま ----
 body3 = (
-    '<defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e0f4f7"/></linearGradient></defs>'
-    f'<rect width="{W}" height="{H}" fill="url(#bg3)"/>'
-    f'<rect x="0" y="0" width="{W}" height="14" fill="#d83b01"/><rect x="{W / 2}" y="0" width="{W / 2}" height="14" fill="#239dad"/>'
-    f'<image x="{W / 2 - 110}" y="70" width="220" height="220" xlink:href="{b64(PUB / "lizard-typst/icon.png")}"/>'
-    f'<text x="{W / 2}" y="470" font-family="DejaVu Sans" font-weight="bold" font-size="132" text-anchor="middle">'
-    '<tspan fill="#d83b01">Office</tspan><tspan fill="#94a3b8" font-weight="normal" dx="28">×</tspan>'
-    '<tspan fill="#239dad" dx="28">Typst</tspan></text>'
-    f'<text x="{W / 2}" y="560" font-family="Noto Sans CJK JP" font-size="40" text-anchor="middle" fill="#475569">Office で Typst の数式を書く拡張機能</text>'
+    f'<rect width="{W}" height="{H}" fill="#fff"/>'
+    f'<image x="{(W - 600) / 2}" y="{(H - 600) / 2}" width="600" height="600" xlink:href="{b64(PUB / "lizard-typst/icon.png")}"/>'
 )
 write('lizard-typst', body3)
 print('ok')
