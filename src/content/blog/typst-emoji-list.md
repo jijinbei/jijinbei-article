@@ -1,7 +1,7 @@
 ---
 title: "Typstと生成AIをつなぐ"
 date: 2024-12-22
-image: "/images/typst-emoji-list/kansei.png"
+image: "/images/typst-emoji-list/cover.png"
 tags: ["typst","python"]
 ---
 # はじめのはじめに
