@@ -11,6 +11,7 @@ Astro で作った個人ブログ。
 ---
 title: "タイトル"
 date: 2026-12-07
+image: "/images/<slug>/cover.png"   # 一覧のサムネイル・SNSカード用（省略可）
 tags: ["rust"]
 draft: false   # true なら公開しない
 ---

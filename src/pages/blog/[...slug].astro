@@ -13,7 +13,7 @@ const file = `src/content/blog/${post.id}.md`;
 const editUrl = `https://github.com/${REPO}/edit/main/${file}`;
 const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[${post.id}] `)}&body=${encodeURIComponent(`記事: ${post.data.title}\n\n`)}`;
 ---
-<Base title={post.data.title}>
+<Base title={post.data.title} image={post.data.image}>
   <article>
     <div class="post-head">
       <h1>{post.data.title}</h1>

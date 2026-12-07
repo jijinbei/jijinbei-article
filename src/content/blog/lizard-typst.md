@@ -1,6 +1,7 @@
 ---
 title: "OfficeでTypstが使える拡張機能を作った話"
 date: 2025-12-10
+image: "/images/lizard-typst/screenshot1.png"
 tags: ["typst","javascript","スライド作成"]
 ---
 ![アイコン](/images/lizard-typst/icon.png)

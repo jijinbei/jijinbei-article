@@ -1,6 +1,7 @@
 ---
 title: "微分幾何学を用いた次世代ニューラルネットワーク"
 date: 2025-12-10
+image: "/images/diffgeometry-ndm/coordinate_layer.png"
 tags: ["機械学習","ニューラルネットワーク","微分幾何学","python","math","論文紹介"]
 ---
 # はじめに
