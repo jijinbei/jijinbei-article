@@ -1,6 +1,7 @@
 # 記事の表紙画像 (1200x675) を SVG で生成する
 #   cd <作業ディレクトリ> && python3 ~/jijinbei-article/scripts/make-covers.py
 #   resvg <name>.svg <name>.png
+# スタイル: 生成りの紙 + 黒インクの線画。グラデーション・影・発光は使わない
 import math, base64, pathlib
 
 OUT = pathlib.Path.cwd()
@@ -8,6 +9,8 @@ HERE = pathlib.Path(__file__).parent
 PUB = HERE.parent / 'public/images'
 LOGOS = HERE / 'logos'
 W, H = 1200, 675
+PAPER, INK, GRAY = '#f6f4ef', '#222222', '#8a877f'
+SERIF = 'DejaVu Serif'
 
 
 def inner(name, color=None):
@@ -21,143 +24,62 @@ def b64(p):
     return f'data:{mime};base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 
 
-def write(name, body):
+def write(name, body, bg=PAPER):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-           f'width="{W}" height="{H}" viewBox="0 0 {W} {H}">{body}</svg>')
+           f'width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+           '<defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">'
+           f'<path d="M0,1 L11,6 L0,11" fill="none" stroke="{INK}" stroke-width="2"/></marker></defs>'
+           f'<rect width="{W}" height="{H}" fill="{bg}"/>{body}</svg>')
     (OUT / f'{name}.svg').write_text(svg)
 
 
-DARK_BG = ('<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
-           '<stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient>')
-SHADOW = ('<filter id="sh" x="-30%" y="-30%" width="160%" height="160%">'
-          '<feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".55"/></filter>')
+def label(x, y, main, sub='', size=34, anchor='middle', color=INK):
+    t = f'<text x="{x:.1f}" y="{y:.1f}" font-family="{SERIF}" font-style="italic" font-size="{size}" fill="{color}" text-anchor="{anchor}">{main}'
+    if sub:
+        t += f'<tspan font-size="{size * .62:.0f}" dy="{size * .22:.0f}">{sub}</tspan>'
+    return t + '</text>'
 
 
-# ---- 1. 組み込みRust: マイコンボード + Rust ロゴ ----
-def pico(x, y, w, h):
-    """Pico 風のマイコンボード (横置き)"""
-    out = [f'<g filter="url(#sh)">',
-           f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#1f7a3a"/>',
-           f'<rect x="{x + 6}" y="{y + 6}" width="{w - 12}" height="{h - 12}" rx="10" fill="none" stroke="#2a9a4b" stroke-width="2"/>',
-           '</g>']
-    # 端のスルーホール (20 ピン x 2 列)
+# ---- 1. 組み込みRust: マイコンボードの線画 + Rust ロゴ ----
+def board(x, y, w, h):
+    o = [f'<g fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round">',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#dfe8d9"/>']
     n = 20
-    pitch = (w - 60) / (n - 1)
+    pitch = (w - 56) / (n - 1)
     for i in range(n):
-        px = x + 30 + i * pitch
+        px = x + 28 + i * pitch
         for py in (y + 18, y + h - 18):
-            out.append(f'<circle cx="{px:.1f}" cy="{py}" r="9" fill="#d4af37"/>'
-                       f'<circle cx="{px:.1f}" cy="{py}" r="4" fill="#0f172a"/>')
-    # USB コネクタ (左端)
-    out.append(f'<rect x="{x - 26}" y="{y + h / 2 - 34}" width="62" height="68" rx="6" fill="#cbd5e1"/>'
-               f'<rect x="{x - 26}" y="{y + h / 2 - 22}" width="20" height="44" rx="3" fill="#94a3b8"/>')
-    # メイン MCU (QFN)
-    cx, cy, s = x + w * 0.52, y + h / 2, 96
-    for k in range(8):
-        o = -s / 2 + 10 + k * (s - 20) / 7
-        out.append(f'<rect x="{cx + o - 3:.1f}" y="{cy - s / 2 - 7}" width="6" height="8" fill="#cbd5e1"/>'
-                   f'<rect x="{cx + o - 3:.1f}" y="{cy + s / 2 - 1}" width="6" height="8" fill="#cbd5e1"/>'
-                   f'<rect x="{cx - s / 2 - 7}" y="{cy + o - 3:.1f}" width="8" height="6" fill="#cbd5e1"/>'
-                   f'<rect x="{cx + s / 2 - 1}" y="{cy + o - 3:.1f}" width="8" height="6" fill="#cbd5e1"/>')
-    out.append(f'<rect x="{cx - s / 2}" y="{cy - s / 2}" width="{s}" height="{s}" rx="6" fill="#111827"/>'
-               f'<circle cx="{cx - s / 2 + 14}" cy="{cy - s / 2 + 14}" r="4" fill="#374151"/>'
-               f'<text x="{cx}" y="{cy + 7}" font-family="DejaVu Sans Mono" font-size="17" fill="#6b7280" text-anchor="middle">MCU</text>')
-    # フラッシュ、水晶、ボタン、LED
-    out.append(f'<rect x="{x + w * 0.27}" y="{y + h / 2 - 26}" width="54" height="52" rx="4" fill="#111827"/>'
-               f'<rect x="{x + w * 0.70}" y="{y + 52}" width="40" height="24" rx="5" fill="#e5e7eb"/>'
-               f'<rect x="{x + w * 0.72}" y="{y + h - 92}" width="44" height="40" rx="6" fill="#f8fafc"/>'
-               f'<circle cx="{x + w * 0.72 + 22}" cy="{y + h - 72}" r="11" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>')
-    lx, ly = x + w * 0.86, y + h / 2
-    out.append(f'<circle cx="{lx}" cy="{ly}" r="30" fill="#4ade80" opacity=".25"/>'
-               f'<circle cx="{lx}" cy="{ly}" r="16" fill="#4ade80" opacity=".5"/>'
-               f'<rect x="{lx - 9}" y="{ly - 6}" width="18" height="12" rx="2" fill="#bbf7d0"/>')
-    # 配線パターン
-    for k in range(5):
-        yy = y + h / 2 - 32 + k * 16
-        out.append(f'<path d="M{x + w * 0.27 + 54},{yy} H{cx - s / 2 - 10}" stroke="#2a9a4b" stroke-width="3" fill="none"/>')
-    return ''.join(out)
+            o.append(f'<circle cx="{px:.1f}" cy="{py}" r="7" fill="{PAPER}" stroke-width="2"/>')
+    o.append(f'<rect x="{x - 22}" y="{y + h / 2 - 30}" width="52" height="60" rx="4" fill="{PAPER}"/>')
+    cx, cy, s = x + w * 0.52, y + h / 2, 92
+    for k in range(9):
+        t = -s / 2 + 10 + k * (s - 20) / 8
+        o.append(f'<path d="M{cx + t:.1f},{cy - s / 2} v-9 M{cx + t:.1f},{cy + s / 2} v9 '
+                 f'M{cx - s / 2},{cy + t:.1f} h-9 M{cx + s / 2},{cy + t:.1f} h9" stroke-width="2"/>')
+    o.append(f'<rect x="{cx - s / 2}" y="{cy - s / 2}" width="{s}" height="{s}" fill="{INK}"/>'
+             f'<circle cx="{cx - s / 2 + 13}" cy="{cy - s / 2 + 13}" r="4" fill="{PAPER}" stroke="none"/>')
+    o.append(f'<rect x="{x + w * 0.25}" y="{cy - 24}" width="52" height="48" rx="3" fill="{PAPER}"/>'
+             f'<rect x="{x + w * 0.73}" y="{y + 46}" width="40" height="34" rx="4" fill="{PAPER}"/>'
+             f'<circle cx="{x + w * 0.73 + 20}" cy="{y + 63}" r="9"/>'
+             f'<rect x="{x + w * 0.80}" y="{y + h - 74}" width="22" height="14" rx="2" fill="#7bc47f"/>')
+    for k in range(4):
+        yy = cy - 24 + k * 16
+        o.append(f'<path d="M{x + w * 0.25 + 52},{yy} H{cx - s / 2 - 9}" stroke-width="1.5"/>')
+    o.append('</g>')
+    return ''.join(o)
 
 
-bw, bh = 560, 230
-bx, by = 90, (H - bh) / 2
-rr = 150
-rx_, ry_ = 920, H / 2
-body1 = (
-    f'<defs>{DARK_BG}{SHADOW}</defs><rect width="{W}" height="{H}" fill="url(#bg)"/>'
-    + pico(bx, by, bw, bh)
-    + f'<text x="{(bx + bw + rx_ - rr) / 2 + 4}" y="{ry_ + 22}" font-family="DejaVu Sans" font-size="64" fill="#64748b" text-anchor="middle">×</text>'
-    + f'<circle cx="{rx_}" cy="{ry_}" r="{rr * 1.13}" fill="#fff" filter="url(#sh)"/>'
-    + f'<g transform="translate({rx_ - rr},{ry_ - rr}) scale({2 * rr / 144})">{inner("rust.svg")}</g>'
-)
+bw, bh = 540, 220
+bx, by = 110, (H - bh) / 2
+rr = 135
+rcx, rcy = 905, H / 2
+body1 = (board(bx, by, bw, bh)
+         + f'<path d="M{bx + bw + 40},{rcy} H{rcx - rr - 34}" stroke="{INK}" stroke-width="5" stroke-dasharray="0 16" stroke-linecap="round"/>'
+         + f'<g transform="translate({rcx - rr},{rcy - rr}) scale({2 * rr / 144})">{inner("rust.svg")}</g>')
 write('embedded-rust', body1)
 
 
-# ---- 4. 微分幾何 NN: 曲がった多様体の上に張られたニューラルネット ----
-def surf(u, v):
-    return (0.95 * math.exp(-((u - 0.35) ** 2 + (v + 0.25) ** 2) / 0.32)
-            - 0.75 * math.exp(-((u + 0.75) ** 2 + (v - 0.55) ** 2) / 0.30)
-            + 0.12 * math.sin(2.2 * u + 0.6))
-
-
-TH = math.radians(32)
-
-
-def proj(u, v):
-    z = surf(u, v)
-    xr = math.cos(TH) * u - math.sin(TH) * v
-    yr = math.sin(TH) * u + math.cos(TH) * v
-    return W / 2 + 255 * xr, H / 2 + 40 + 120 * yr - 190 * z, z
-
-
-def lerp(c1, c2, t):
-    return '#%02x%02x%02x' % tuple(round(a + (b - a) * t) for a, b in zip(c1, c2))
-
-
-C_LO, C_HI = (56, 189, 248), (192, 132, 252)  # sky -> violet
-parts = [f'<defs>{DARK_BG}'
-         '<radialGradient id="glow"><stop offset="0" stop-color="#fde68a"/><stop offset=".35" stop-color="#f59e0b"/>'
-         '<stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>'
-         '<radialGradient id="glow2"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#a5f3fc"/>'
-         '<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>'
-         f'<rect width="{W}" height="{H}" fill="url(#bg)"/>']
-R, N, M = 1.55, 25, 90
-for d in range(2):
-    for i in range(N):
-        a = -R + 2 * R * i / (N - 1)
-        pts = [proj(a, -R + 2 * R * j / M) if d == 0 else proj(-R + 2 * R * j / M, a) for j in range(M + 1)]
-        for (x0, y0, z0), (x1, y1, z1) in zip(pts, pts[1:]):
-            t = max(0, min(1, ((z0 + z1) / 2 + 0.75) / 1.7))
-            parts.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" '
-                         f'stroke="{lerp(C_LO, C_HI, t)}" stroke-width="1.6" stroke-opacity="{0.35 + 0.35 * t:.2f}"/>')
-
-layers = [(-1.15, 3), (-0.35, 4), (0.45, 4), (1.2, 2)]
-nodes = [[(u, -0.9 + 1.8 * (k + 0.5) / n) for k in range(n)] for u, n in layers]
-
-
-def curve(a, b, n=40):
-    pts = [proj(a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n)[:2] for t in range(n + 1)]
-    return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts)
-
-
-for L0, L1 in zip(nodes, nodes[1:]):
-    for a in L0:
-        for b in L1:
-            parts.append(f'<path d="{curve(a, b)}" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-opacity=".28"/>')
-# 測地線っぽい経路をハイライト
-path = [nodes[0][1], nodes[1][2], nodes[2][1], nodes[3][0]]
-for a, b in zip(path, path[1:]):
-    parts.append(f'<path d="{curve(a, b)}" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>')
-for layer in nodes:
-    for (u, v) in layer:
-        x, y, _ = proj(u, v)
-        hot = (u, v) in path
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{30 if hot else 22}" fill="url(#{"glow" if hot else "glow2"})"/>'
-                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{9 if hot else 7}" fill="#fff"/>')
-parts.append('<text x="64" y="96" font-family="DejaVu Serif" font-style="italic" font-size="44" fill="#cbd5e1">(M, g)</text>'
-             f'<text x="{W - 64}" y="{H - 56}" font-family="DejaVu Serif" font-style="italic" font-size="34" fill="#94a3b8" text-anchor="end">∇ g = 0</text>')
-write('diffgeometry-ndm', ''.join(parts))
-
-# ---- 2. Typst と生成AI: Typst と脳をつなぐ ----
+# ---- 2. Typst と生成AI: Typst ロゴと脳を矢印でつなぐ ----
 brain_paths = [
     "M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z",
     "M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z",
@@ -167,35 +89,88 @@ brain_paths = [
     "M6 18a4 4 0 0 1-1.967-.516", "M19.967 17.484A4 4 0 0 1 18 18",
 ]
 brain = ''.join(f'<path d="{d}"/>' for d in brain_paths)
-lx, rx, cy = 280, 920, 338
-g0, g1 = lx + 170 + 70, rx - 170 - 70
-dots = ''.join(
-    f'<circle cx="{g0 + (g1 - g0) * i / 6:.1f}" cy="{cy}" r="{9 if i % 3 == 0 else 6}" fill="#94a3b8" opacity="{0.6 if i % 3 else 0.95}"/>'
-    for i in range(7))
-def spark(x, y, k):
-    return (f'<path d="M{x},{y - k} Q{x},{y} {x + k},{y} Q{x},{y} {x},{y + k} Q{x},{y} {x - k},{y} Q{x},{y} {x},{y - k} Z" fill="#f59e0b"/>')
+cy = H / 2
+tw = 330
 body2 = (
-    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient>'
-    '<filter id="sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000" flood-opacity=".5"/></filter></defs>'
-    f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
-    # Typst タイル
-    f'<rect x="{lx - 170}" y="{cy - 170}" width="340" height="340" rx="56" fill="#fff" filter="url(#sh2)"/>'
-    f'<g transform="translate({lx - 140},{cy - 54}) scale({280 / 91})">{inner("typst.svg", "#239dad")}</g>'
-    # つなぐ線
-    + dots +
-    f'<path d="M{rx - 215},{cy - 26} l26,26 -26,26" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
-    f'<path d="M{lx + 215},{cy - 26} l-26,26 26,26" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
-    # 脳タイル
-    f'<rect x="{rx - 170}" y="{cy - 170}" width="340" height="340" rx="56" fill="#fdf2f8" filter="url(#sh2)"/>'
-    f'<g transform="translate({rx - 125},{cy - 125}) scale(10.4)" fill="none" stroke="#db2777" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{brain}</g>'
-    + spark(rx + 150, cy - 160, 34) + spark(rx + 196, cy - 98, 18)
+    f'<g transform="translate({300 - tw / 2},{cy - tw * 35 / 91 / 2 + 8}) scale({tw / 91})">{inner("typst.svg", "#239dad")}</g>'
+    f'<path d="M{520},{cy} H{700}" stroke="{INK}" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>'
+    f'<g transform="translate({905 - 132},{cy - 132}) scale(11)" fill="none" stroke="{INK}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">{brain}</g>'
 )
 write('typst-emoji-list', body2)
 
+
 # ---- 3. OfficeでTypst: 拡張機能のアイコンをそのまま ----
-body3 = (
-    f'<rect width="{W}" height="{H}" fill="#fff"/>'
-    f'<image x="{(W - 600) / 2}" y="{(H - 600) / 2}" width="600" height="600" xlink:href="{b64(PUB / "lizard-typst/icon.png")}"/>'
-)
-write('lizard-typst', body3)
+body3 = f'<image x="{(W - 600) / 2}" y="{(H - 600) / 2}" width="600" height="600" xlink:href="{b64(PUB / "lizard-typst/icon.png")}"/>'
+write('lizard-typst', body3, bg='#fff')
+
+
+# ---- 4. 微分幾何 NN: 多様体 M の 2 つのチャートと座標変換 φ ----
+def surf(u, v):
+    return (0.50 * math.exp(-((u - 0.2) ** 2 + (v + 0.15) ** 2) / 0.55)
+            - 0.35 * math.exp(-((u + 0.95) ** 2 + (v - 0.9) ** 2) / 0.35))
+
+
+TH = math.radians(28)
+
+
+def proj(u, v):
+    xr = math.cos(TH) * u - math.sin(TH) * v
+    yr = math.sin(TH) * u + math.cos(TH) * v
+    return 600 + 245 * xr, 178 + 62 * yr - 95 * surf(u, v)
+
+
+def poly(pts, close=False):
+    return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + (' Z' if close else '')
+
+
+R, N, M = 1.35, 15, 80
+grid = []
+for i in range(N):
+    a = -R + 2 * R * i / (N - 1)
+    grid.append(poly([proj(a, -R + 2 * R * j / M) for j in range(M + 1)]))
+    grid.append(poly([proj(-R + 2 * R * j / M, a) for j in range(M + 1)]))
+edge = ([proj(-R + 2 * R * j / M, -R) for j in range(M + 1)] + [proj(R, -R + 2 * R * j / M) for j in range(M + 1)]
+        + [proj(R - 2 * R * j / M, R) for j in range(M + 1)] + [proj(-R, R - 2 * R * j / M) for j in range(M + 1)])
+
+BLUE, RED = '#3b6ea8', '#b5532f'
+charts = [((-0.5, 0.2), BLUE, 'U', 'i'), ((0.42, -0.2), RED, 'U', 'j')]
+
+
+def disc(c, r=0.42, n=72):
+    return [proj(c[0] + r * math.cos(2 * math.pi * k / n), c[1] + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+
+p = [f'<path d="{d}" fill="none" stroke="{GRAY}" stroke-width="1" stroke-opacity=".55"/>' for d in grid]
+p.append(f'<path d="{poly(edge, True)}" fill="none" stroke="{INK}" stroke-width="2.2"/>')
+for c, col, _, _ in charts:
+    p.append(f'<path d="{poly(disc(c), True)}" fill="{col}" fill-opacity=".16" stroke="{col}" stroke-width="2.2"/>')
+mx, my = proj(-R, -R)
+p.append(label(mx - 18, my + 10, 'M', size=44, anchor='end'))
+for (c, col, m, s), dx in zip(charts, (-1, 1)):
+    pts = disc(c)
+    top = min(pts, key=lambda q: q[1])
+    p.append(label(top[0] + dx * 40, top[1] - 24, m, s, size=30, color=col))
+
+SQ, sy = 210, 425
+boxes = [(150, BLUE), (840, RED)]
+for bx_, col in boxes:
+    p.append(f'<rect x="{bx_}" y="{sy}" width="{SQ}" height="{SQ}" fill="none" stroke="{INK}" stroke-width="2"/>')
+    for k in range(1, 6):
+        q = SQ * k / 6
+        p.append(f'<path d="M{bx_ + q},{sy} V{sy + SQ} M{bx_},{sy + q} H{bx_ + SQ}" stroke="{GRAY}" stroke-width="1" stroke-opacity=".5"/>')
+    p.append(f'<ellipse cx="{bx_ + SQ / 2}" cy="{sy + SQ / 2}" rx="{SQ * .32}" ry="{SQ * .28}" fill="{col}" fill-opacity=".16" stroke="{col}" stroke-width="2.2"/>')
+    p.append(f'<text x="{bx_ + SQ - 10}" y="{sy + SQ - 12}" font-family="{SERIF}" font-size="26" fill="{INK}" text-anchor="end">ℝ<tspan font-size="16" dy="-12">n</tspan></text>')
+
+(ux, uy), (vx, vy) = proj(*charts[0][0]), proj(*charts[1][0])
+p.append(f'<path d="M{ux - 40:.1f},{uy + 30:.1f} Q205,330 255,{sy - 14}" fill="none" stroke="{INK}" stroke-width="2" marker-end="url(#ah)"/>')
+p.append(f'<path d="M{vx + 40:.1f},{vy + 30:.1f} Q995,330 945,{sy - 14}" fill="none" stroke="{INK}" stroke-width="2" marker-end="url(#ah)"/>')
+p.append(label(190, 350, 'x', 'i', size=30, anchor='end'))
+p.append(label(1010, 350, 'x', 'j', size=30, anchor='start'))
+p.append(f'<path d="M{150 + SQ + 26},{sy + SQ / 2} Q600,{sy + SQ / 2 - 70} {840 - 26},{sy + SQ / 2}" fill="none" stroke="{INK}" stroke-width="2" marker-end="url(#ah)"/>')
+p.append(f'<text x="600" y="{sy + SQ / 2 + 10}" font-family="{SERIF}" font-style="italic" font-size="32" fill="{INK}" text-anchor="middle">'
+         'φ<tspan font-size="19" dy="7">i→j</tspan>'
+         '<tspan dy="-7" font-style="normal"> = </tspan>x<tspan font-size="19" dy="7">j</tspan>'
+         '<tspan dy="-7" font-style="normal"> ∘ </tspan>x<tspan font-size="19" dy="7">i</tspan>'
+         '<tspan font-size="19" dy="-19" font-style="normal">−1</tspan></text>')
+write('diffgeometry-ndm', ''.join(p))
+print('ok')
