@@ -1,7 +1,6 @@
 ---
 title: "組み込みRust入門"
 date: 2024-12-18
-emoji: "💡"
 tags: ["rust","embedded","raspberrypipico"]
 ---
 # はじめに

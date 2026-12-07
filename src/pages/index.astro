@@ -9,14 +9,9 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   <ul class="post-list">
     {posts.map((p) => (
       <li>
-        <span class="emoji">{p.data.emoji ?? '📝'}</span>
-        <div>
-          <a href={`/blog/${p.id}/`}>{p.data.title}</a>
-          <div class="meta">
-            <time datetime={fmt(p.data.date)}>{fmt(p.data.date)}</time>
-            <span class="tags">{p.data.tags.map((t) => <span>{t}</span>)}</span>
-          </div>
-        </div>
+        <time class="meta" datetime={fmt(p.data.date)}>{fmt(p.data.date)}</time>
+        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+        <span class="tags">{p.data.tags.map((t) => <span>{t}</span>)}</span>
       </li>
     ))}
   </ul>

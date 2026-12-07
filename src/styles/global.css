@@ -23,24 +23,24 @@ body {
 }
 a { color: var(--accent); }
 header.site, main, footer { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
-header.site { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
-header.site .logo { font-weight: 700; font-size: 1.2rem; color: var(--fg); text-decoration: none; }
-header.site nav { display: flex; gap: 16px; align-items: center; }
+header.site { display: flex; justify-content: space-between; align-items: center; padding-block: 28px; border-bottom: 1px solid var(--line); }
+header.site .logo { font-weight: 800; font-size: 2rem; letter-spacing: .02em; color: var(--fg); text-decoration: none; }
+header.site nav { display: flex; gap: 20px; align-items: center; font-size: 1.05rem; }
 header.site nav a { color: var(--muted); text-decoration: none; }
 footer { color: var(--muted); font-size: .85rem; padding-block: 40px; border-top: 1px solid var(--line); margin-top: 60px; }
 
 .post-list { list-style: none; padding: 0; }
-.post-list li { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: center; }
-.post-list .emoji { font-size: 2rem; width: 3rem; text-align: center; flex-shrink: 0; }
+.post-list li { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 7em 1fr; column-gap: 16px; align-items: baseline; }
+.post-list .tags { grid-column: 2; margin: 6px 0 0; }
 .post-list a { font-weight: 600; font-size: 1.1rem; color: var(--fg); text-decoration: none; }
 .post-list a:hover { text-decoration: underline; }
 .meta { color: var(--muted); font-size: .85rem; }
 .tags { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 8px; }
 .tags span { border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; font-size: .75rem; }
 
-article .post-head { text-align: center; padding-block: 40px 20px; }
-article .post-head .emoji { font-size: 4rem; }
-article .post-head h1 { font-size: 1.8rem; line-height: 1.4; margin: 12px 0; }
+article .post-head { padding-block: 40px 20px; border-bottom: 1px solid var(--line); margin-bottom: 2em; }
+article .post-head .tags { margin-left: 12px; }
+article .post-head h1 { font-size: 2rem; line-height: 1.4; margin: 0 0 12px; border: none; padding: 0; }
 article h1 { font-size: 1.6rem; border-bottom: 1px solid var(--line); padding-bottom: .3em; margin-top: 2.2em; }
 article h2 { font-size: 1.35rem; margin-top: 2em; }
 article h3 { font-size: 1.15rem; margin-top: 1.6em; }
@@ -55,9 +55,11 @@ article .msg { background: var(--msg-bg); border-left: 4px solid var(--msg-line)
 article .msg.alert { background: var(--alert-bg); border-left-color: var(--alert-line); }
 article .footnotes { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 3em; }
 
-.theme-toggle { background: none; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1; padding: 4px 8px; }
+.theme-toggle { background: none; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); cursor: pointer; padding: 8px; display: inline-flex; }
+.theme-toggle svg { width: 24px; height: 24px; }
 .theme-toggle:hover { color: var(--fg); }
 .theme-toggle .sun { display: none; }
+.theme-toggle .moon { display: inline; }
 :root[data-theme="dark"] .theme-toggle .sun { display: inline; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 @media (prefers-color-scheme: dark) {
@@ -70,4 +72,13 @@ article pre { border: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .astro-code,
   :root:not([data-theme="light"]) .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+}
+
+article .contribute { margin-top: 4em; padding: 16px 20px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: .92rem; }
+article .contribute p { margin: .3em 0; }
+article .contribute .sep { margin: 0 .5em; }
+@media (max-width: 600px) {
+  header.site .logo { font-size: 1.5rem; }
+  .post-list li { grid-template-columns: 1fr; }
+  .post-list .tags { grid-column: 1; }
 }

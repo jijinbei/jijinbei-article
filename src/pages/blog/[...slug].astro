@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { REPO } from '../../site';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
@@ -8,14 +9,24 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const date = post.data.date.toISOString().slice(0, 10);
+const file = `src/content/blog/${post.id}.md`;
+const editUrl = `https://github.com/${REPO}/edit/main/${file}`;
+const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[${post.id}] `)}&body=${encodeURIComponent(`記事: ${post.data.title}\n\n`)}`;
 ---
 <Base title={post.data.title}>
   <article>
     <div class="post-head">
-      <div class="emoji">{post.data.emoji ?? '📝'}</div>
       <h1>{post.data.title}</h1>
       <div class="meta"><time datetime={date}>{date}</time><span class="tags">{post.data.tags.map((t) => <span>{t}</span>)}</span></div>
     </div>
     <Content />
+    <aside class="contribute">
+      <p>誤字や間違いを見つけたら、修正の Pull Request を送ってもらえると嬉しいです。</p>
+      <p>
+        <a href={editUrl}>この記事を GitHub で編集して PR を送る</a>
+        <span class="sep">／</span>
+        <a href={issueUrl}>Issue で指摘する</a>
+      </p>
+    </aside>
   </article>
 </Base>

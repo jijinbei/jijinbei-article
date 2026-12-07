@@ -1,7 +1,6 @@
 ---
 title: "Typstと生成AIをつなぐ"
 date: 2024-12-22
-emoji: "😕"
 tags: ["typst","python"]
 ---
 # はじめのはじめに

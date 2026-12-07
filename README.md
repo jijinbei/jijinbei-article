@@ -1,4 +1,4 @@
-# jijinbei-article
+# JIJINBEIの記事
 
 Astro で作った個人ブログ。
 
@@ -11,7 +11,6 @@ Astro で作った個人ブログ。
 ---
 title: "タイトル"
 date: 2026-12-07
-emoji: "🦈"
 tags: ["rust"]
 draft: false   # true なら公開しない
 ---
@@ -28,3 +27,8 @@ bun install
 bun run dev      # http://localhost:4321
 bun run build    # dist/ に出力
 ```
+
+## 修正依頼
+
+各記事の末尾に「GitHub で編集して PR を送る」「Issue で指摘する」リンクがある。
+誤字・内容の修正は Pull Request で受け付ける。
