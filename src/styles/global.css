@@ -27,7 +27,7 @@ header.site { display: flex; justify-content: space-between; align-items: center
 header.site .logo { font-weight: 800; font-size: 2rem; letter-spacing: .02em; color: var(--fg); text-decoration: none; }
 header.site nav { display: flex; gap: 20px; align-items: center; font-size: 1.05rem; }
 header.site nav a { color: var(--muted); text-decoration: none; }
-footer { color: var(--muted); font-size: .85rem; padding-block: 40px; border-top: 1px solid var(--line); margin-top: 60px; }
+footer { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; padding-block: 40px; border-top: 1px solid var(--line); margin-top: 60px; }
 
 .post-list { list-style: none; padding: 0; }
 .post-list li { padding: 20px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
@@ -84,3 +84,4 @@ article .contribute .sep { margin: 0 .5em; }
   header.site .logo { font-size: 1.5rem; }
   .post-list li { grid-template-columns: 1fr; gap: 12px; }
 }
+footer a { color: var(--muted); }
