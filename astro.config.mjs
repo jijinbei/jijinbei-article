@@ -6,7 +6,7 @@ import remarkLinkCard from './src/plugins/remark-link-card.mjs';
 import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 export default defineConfig({
-  site: 'https://jijinbei.jp',
+  site: 'https://article.jijinbei.jp',
   integrations: [sitemap()],
   markdown: {
     remarkPlugins: [remarkMath, remarkLinkCard, remarkMermaid],
