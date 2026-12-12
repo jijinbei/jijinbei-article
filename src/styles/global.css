@@ -3,18 +3,12 @@
   --accent: #0969da; --msg-bg: #fff8c5; --msg-line: #d4a72c;
   --alert-bg: #ffebe9; --alert-line: #cf222e; --code-bg: #f6f8fa;
 }
+/* 既定はライト。ダークはボタンで選んだときだけ (data-theme="dark") */
 :root[data-theme="dark"] {
     --fg: #e6edf3; --muted: #8d96a0; --bg: #0d1117; --line: #30363d;
     --accent: #4493f8; --msg-bg: #2b2611; --msg-line: #9e6a03;
     --alert-bg: #2d1214; --alert-line: #da3633; --code-bg: #161b22;
   }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --fg: #e6edf3; --muted: #8d96a0; --bg: #0d1117; --line: #30363d;
-    --accent: #4493f8; --msg-bg: #2b2611; --msg-line: #9e6a03;
-    --alert-bg: #2d1214; --alert-line: #da3633; --code-bg: #161b22;
-  }
-}
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
@@ -81,17 +75,9 @@ article .msg.alert { background: var(--alert-bg); border-left-color: var(--alert
 .theme-toggle .moon { display: inline; }
 :root[data-theme="dark"] .theme-toggle .sun { display: inline; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .sun { display: inline; }
-  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
-}
 article pre { border: 1px solid var(--line); }
 :root[data-theme="dark"] .astro-code,
 :root[data-theme="dark"] .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .astro-code,
-  :root:not([data-theme="light"]) .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
-}
 
 article .contribute { margin-top: 4em; padding: 16px 20px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: .92rem; }
 article .contribute p { margin: .3em 0; }

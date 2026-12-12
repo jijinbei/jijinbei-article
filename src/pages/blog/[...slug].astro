@@ -34,10 +34,7 @@ const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURICompone
     const diagrams = [...document.querySelectorAll('pre.mermaid')];
     if (diagrams.length) {
       for (const d of diagrams) d.dataset.src = d.textContent;
-      const isDark = () => {
-        const t = document.documentElement.dataset.theme;
-        return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      };
+      const isDark = () => document.documentElement.dataset.theme === 'dark';
       const draw = async () => {
         // 文字幅を正しく測るため、本文と同じフォントを指定し、読み込みを待ってから描く
         await document.fonts.ready;
@@ -54,7 +51,6 @@ const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURICompone
       s.onload = () => {
         draw();
         new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
       };
       document.head.append(s);
     }
