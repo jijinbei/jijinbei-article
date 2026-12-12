@@ -1,5 +1,5 @@
 ---
-title: "PCB切削用CNCを自作体験記"
+title: "PCB切削用CNC自作体験記"
 date: 2026-12-12
 image: "/images/diy-cnc/cover.png"
 tags: ["cnc","電子工作","機械工作","claude"]
