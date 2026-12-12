@@ -1,0 +1,10 @@
+// Cloudflare Workers Builds の設定（ビルド: bun run build、デプロイ: npx wrangler deploy）
+// Astro が出力した dist/ を静的ファイルとして配信する
+{
+  "name": "jijinbei-article",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": {
+    "directory": "./dist"
+  }
+}
