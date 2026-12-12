@@ -60,6 +60,7 @@ article .linkcard-site { font-size: .8rem; color: var(--muted); margin-top: auto
 @media (max-width: 560px) { article .linkcard { flex-direction: column; } article .linkcard img { width: 100%; max-width: none; } }
 article pre.mermaid { background: none; text-align: center; }
 article pre.mermaid svg { max-width: 100%; height: auto; }
+article .model-small { height: min(55vh, 420px); }
 article video { max-width: 100%; max-height: min(80vh, 720px); display: block; margin: 1em auto; border-radius: 6px; background: #000; }
 article .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 1em 0; align-items: start; }
 article .photos > p { display: contents; }

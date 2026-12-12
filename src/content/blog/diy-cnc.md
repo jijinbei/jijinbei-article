@@ -17,15 +17,13 @@ tags: ["cnc","電子工作","claude"]
 
 最近、CNCがアルミやステンレスを削るYouTube Shortsをずっと見ていました。
 多軸の加工機がタービンやインペラを削り出す動画です。
-たとえば、こういう動画です。
 
 <https://www.youtube.com/shorts/1OIA5mSl1o4>
-<https://www.youtube.com/shorts/wZkf2ORVgjs>
 <https://www.youtube.com/shorts/34XdUCKFA_8>
 
-見ているうちに、家にもCNCが欲しくなりました。
+見ているうちにドーパミンが出まくって、家にもCNCが欲しくなりました。
 
-とはいえ、いきなり金属を削る機械は難しいので、初心者向けに**PCB（プリント基板）切削専用**のCNCにしました。
+とはいえ、いきなり金属を削る機械は難しいので、初心者向けに**PCB（プリント基板）切削専用**のCNCを目標に作ることとしました。
 
 # つくったもの
 
@@ -43,10 +41,10 @@ tags: ["cnc","電子工作","claude"]
 
 <video src="/images/diy-cnc/1488.mp4" poster="/images/diy-cnc/1488-poster.jpg" controls muted playsinline preload="metadata"></video>
 
-# 設計：Claudeに下書きしてもらう
+# 設計
 
-CNCを設計した経験はないので、設計の下書きを[Claude](https://claude.ai/)に頼みました。
-CADは[SolidCraft](https://solidcraft.io)を使い、Claudeに3Dモデルを作ってもらっています。
+CNCを設計した経験はないので、設計の下書きを Claude に頼みました。
+3DCADは[SolidCraft](https://solidcraft.io)を使い、Claudeに3Dモデルを作ってもらっています。
 
 <https://solidcraft.io>
 
@@ -66,11 +64,15 @@ CADは[SolidCraft](https://solidcraft.io)を使い、Claudeに3Dモデルを作�
 
 </div>
 
-手順書は版を重ねていて、写真は「v0.4（スペーサ25 mm・Z下端サポートなし・モーター台は3Dプリント）」の版です。
+組立手順書・加工図・穴あけのやり方・型紙を1冊にまとめた製作マニュアル（v0.4、2026年11月24日版）を置いておきます。
+
+<object class="pdf" data="/images/diy-cnc/cnc-manual.pdf" type="application/pdf">
+ブラウザでPDFを表示できない場合は、[PCB専用CNC v0 製作マニュアル（PDF、8.1 MB）](/images/diy-cnc/cnc-manual.pdf)を開いてください。
+</object>
 
 ## 3Dモデル
 
-Claudeが作ったSolidCraftの3Dモデル（v0.4）です。ドラッグで回転、ホイールやピンチで拡大できます。
+Claudeが作ったSolidCraftの3Dモデルです。
 
 <script>self.ModelViewerElement = { meshoptDecoderLocation: "/vendor/meshopt-ready.js" };</script>
 <script type="module" src="/vendor/model-viewer.min.js"></script>
@@ -85,7 +87,7 @@ Claudeが作ったSolidCraftの3Dモデル（v0.4）です。ドラッグで回�
   });
 </script>
 
-表示用にポリゴンを減らしてあります。元のデータは次からダウンロードできます。
+元のデータは次からダウンロードできます。
 
 - [SolidCraftのファイル（.sc、8.8 MB）](/images/diy-cnc/pcb-cnc-v0.4.sc)
 - [STEP（7.1 MB）](/images/diy-cnc/pcb-cnc-v0.4.step)：ほかのCADでも開けます
@@ -110,29 +112,11 @@ FieldCraftは、構造・熱・流体を有限要素法などで解析できる�
 
 たとえばZ方向では、工具の先端を10 Nで押すと約7.7 µm逃げる計算です。
 
-## 製作マニュアル
-
-組立手順書・加工図・穴あけのやり方・型紙を1冊にまとめた製作マニュアル（v0.4、2026年11月24日版、88ページ）を置いておきます。
-
-<object class="pdf" data="/images/diy-cnc/cnc-manual.pdf" type="application/pdf">
-
-ブラウザでPDFを表示できない場合は、[PCB専用CNC v0 製作マニュアル（PDF、8.1 MB）](/images/diy-cnc/cnc-manual.pdf)を開いてください。
-
-</object>
-
-[PDFを開く・ダウンロードする（8.1 MB）](/images/diy-cnc/cnc-manual.pdf)
-
-<div class="msg">
-
-型紙（第9部）は「実際のサイズ（100 %）」で印刷してください。最後の7ページはA3です。
-また、実際に組み立てたときは、後で書くように干渉や穴位置の修正が必要でした。このマニュアルどおりに作れば動く、というものではないので、参考として見てください。
-
-</div>
-
 # 部品の調達
 
 部品表をもとに、Amazon、AliExpress、ミスミ、モノタロウで買いました。
 総額は約15万円です。
+工具のような再利用できるものを除くと、CNC一台7万円ぐらいで作れると思います
 
 <div class="photos">
 
@@ -142,12 +126,11 @@ FieldCraftは、構造・熱・流体を有限要素法などで解析できる�
 
 </div>
 
-Amazonではリニアガイドの注文が2件、出品者側でキャンセルされました。
 ミスミのアルミフレームとアルミ板は、長さや寸法を指定して切った状態で買っています。
 
-部品表の中に、ボール盤も入っていました。
-アルミ板やフレームに穴をあけるためです。
+アルミ板やフレームに穴をあけるために、ボール盤を購入しています。
 CNCを作るために、まず別の工作機械を買うことになりました。
+クソ邪魔です。
 
 ![買ったボール盤](/images/diy-cnc/1385.jpg)
 
@@ -155,6 +138,7 @@ CNCを作るために、まず別の工作機械を買うことになりまし�
 
 アルミフレームを組み、リニアガイドとボールねじ、モーターを取り付けていきます。
 モーター台などは3Dプリンタで印刷しました。
+モーターはかなり熱くなるので、耐熱性のあるPETGフィラメントを用いています。
 
 <div class="photos">
 
@@ -182,17 +166,14 @@ CNCを作るために、まず別の工作機械を買うことになりまし�
 </div>
 
 当然、床に切り粉が大量に落ちます。
-ここは1Kで、普段はここでご飯を食べています。
+私の部屋は1Kで普段ここでご飯を食べており、2週間もアルミを削り続けていたため、テンションが低いまま食べていました。
+もうやりたくないです。
 
 ![床の切り粉](/images/diy-cnc/1431.jpg)
 
 # 干渉と加工ミス
 
 手順書どおりに組んでいくと、部品が干渉して入らない箇所がありました。
-干渉しない形に削り直して、作業時間が2時間ほど増えました。
-
-また、ボールねじのナットを取り付ける穴が合いませんでした。
-最初は自分がホールソーで失敗したのかと思い、Claudeに確認しました。
 
 ![Claudeとのやりとり](/images/diy-cnc/ai-apology.png)
 
@@ -283,7 +264,9 @@ flowchart LR
 # 最初の基板を削る
 
 最初に削ったのは、ADS-B（航空機が出す1090 MHzの信号）を受信するための基板です。
-アンテナとバンドパスフィルタを、電磁界シミュレータ（EMCraft）で設計しました。
+アンテナとバンドパスフィルタを、電磁界シミュレータ（[EMCraft](https://github.com/jijinbei/emcraft)）で設計しました。
+
+<https://github.com/jijinbei/emcraft>
 
 FR4の銅張り基板を削って、パターン以外の銅を除去します。
 
@@ -296,6 +279,7 @@ FR4の銅張り基板を削って、パターン以外の銅を除去します�
 
 </div>
 
+記念すべき第一段の基板は、エンドミルが細すぎるため削る際に曲がってしまい、ズレが発生していました。
 削り終えた基板の両端にSMAコネクタをはんだ付けしました。
 3段のヘアピン型バンドパスフィルタです。
 
@@ -306,22 +290,26 @@ FR4の銅張り基板を削って、パターン以外の銅を除去します�
 
 </div>
 
-# Claudeを使ってみて
+設計データから作ったフィルタの3Dモデルです。ドラッグで回転できます。
 
-役割分担を整理すると、次のようになりました。
+<model-viewer class="model model-small" src="/images/diy-cnc/filter.glb" alt="3段ヘアピン型バンドパスフィルタの3Dモデル" camera-controls touch-action="pan-y" camera-orbit="20deg 55deg auto" environment-image="neutral" exposure="0.9" shadow-intensity="1" interaction-prompt="none"></model-viewer>
 
-| Claude | 自分 |
+| 項目 | 値 |
 |---|---|
-| 3Dモデル、部品表、見積もり | 買い出し |
-| 組立手順書、加工図、型紙 | 組み立て、切削、配線 |
-| 設計ミスの原因調査 | 加工ミスの報告、修正 |
+| 基板 | FR4 1.6 mm、66.0 × 53.6 mm。裏面は全面グランド |
+| 共振器 | U・逆U・Uのヘアピン3個。線幅 2.0 mm、高さ 33.6 mm、腕の中心間隔 10 mm |
+| 共振器間の隙間 | 1.0 mm |
+| 入出力 | 50 Ω線路（幅 3.06 mm）を、端のヘアピンの外側の腕に、下端から 3.5 mm の高さでつなぐ |
+
+SMAコネクタの形は簡略化してあります。
+
+# 機械工作にClaudeを使ってみて
 
 設計からの手順書・加工図・型紙までを一通り作ってくれたおかげで、CNCを設計したことがなくても、最後まで作りきれました。
 一方で、穴位置の間違いや部品の干渉は、実物を組むまでわかりませんでした。
-Claudeに加工ミスを報告して謝っているときに、自分が発注元に納品不良を報告する下請けになっていることに気づきました。
 
 それでも、手を動かす部分はとても楽しかったです。
-工作はまだAIの領域ではありません。
+工作はまだAIの領域ではありません、ギュられない領域なので職に困っている方は機械工作をやろう。
 
 # おわりに
 
