@@ -48,6 +48,12 @@ article h1 { font-size: 1.6rem; border-bottom: 1px solid var(--line); padding-bo
 article h2 { font-size: 1.35rem; margin-top: 2em; }
 article h3 { font-size: 1.15rem; margin-top: 1.6em; }
 article img { max-width: 100%; height: auto; display: block; margin: 1em auto; border-radius: 6px; }
+article .pdf { display: block; width: 100%; height: min(80vh, 900px); margin: 1em 0; border: 1px solid var(--line); border-radius: 6px; }
+article .model { display: block; width: 100%; height: min(70vh, 640px); min-height: 360px; margin: 1em 0; border: 1px solid var(--line); border-radius: 6px; background: #cfd6df; }
+article video { max-width: 100%; max-height: min(80vh, 720px); display: block; margin: 1em auto; border-radius: 6px; background: #000; }
+article .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 1em 0; align-items: start; }
+article .photos > p { display: contents; }
+article .photos img { margin: 0; width: 100%; }
 article pre { padding: 16px; border-radius: 8px; overflow-x: auto; font-size: .88rem; line-height: 1.6; }
 article :not(pre) > code { background: var(--code-bg); padding: .15em .4em; border-radius: 4px; font-size: .9em; }
 article blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4px solid var(--line); }
