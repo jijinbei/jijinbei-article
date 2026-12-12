@@ -6,13 +6,23 @@ tags: ["cnc","電子工作","claude"]
 ---
 ![完成したCNC](/images/diy-cnc/1487.jpg)
 
-この記事は、Kernel/VM@北陸 第9回で発表した「AIにCNCを設計してもらったら、人間は下請けになった」の記事版です。
-発表ではAIをネタの中心にしましたが、この記事ではCNCを作った記録を中心に、AIは設計で使った道具として書きます。
+この記事は、[広島大学 HiCoder & ゲーム制作同好会GSD Advent Calendar 2026](https://adventar.org/calendars/13346) の12日目の記事です。
+
+また、Kernel/VM@北陸 第9回で発表した「AIにCNCを設計してもらったら、人間は下請けになった」の記事版でもあります。
+発表スライドはこちらです。
+
+<https://speakerdeck.com/jijinbei/cnc-shitauke>
 
 # はじめに
 
 最近、CNCがアルミやステンレスを削るYouTube Shortsをずっと見ていました。
 多軸の加工機がタービンやインペラを削り出す動画です。
+たとえば、こういう動画です。
+
+<https://www.youtube.com/shorts/1OIA5mSl1o4>
+<https://www.youtube.com/shorts/wZkf2ORVgjs>
+<https://www.youtube.com/shorts/34XdUCKFA_8>
+
 見ているうちに、家にもCNCが欲しくなりました。
 
 とはいえ、いきなり金属を削る機械は難しいので、初心者向けに**PCB（プリント基板）切削専用**のCNCにしました。
@@ -36,7 +46,9 @@ tags: ["cnc","電子工作","claude"]
 # 設計：Claudeに下書きしてもらう
 
 CNCを設計した経験はないので、設計の下書きを[Claude](https://claude.ai/)に頼みました。
-CADはSolidCraftを使い、Claudeに3Dモデルを作ってもらっています。
+CADは[SolidCraft](https://solidcraft.io)を使い、Claudeに3Dモデルを作ってもらっています。
+
+<https://solidcraft.io>
 
 頼んだのは次のものです。
 
@@ -79,6 +91,25 @@ Claudeが作ったSolidCraftの3Dモデル（v0.4）です。ドラッグで回�
 - [STEP（7.1 MB）](/images/diy-cnc/pcb-cnc-v0.4.step)：ほかのCADでも開けます
 - [glTF（.glb、2.1 MB）](/images/diy-cnc/cnc-v0.4.glb)：上の表示用。ポリゴンを減らしたもの
 
+## 剛性解析
+
+[FieldCraft](https://github.com/tangency-labs/fieldcraft)で剛性解析をしました。
+FieldCraftは、構造・熱・流体を有限要素法などで解析できるオープンソースのソフトです。
+
+<https://github.com/tangency-labs/fieldcraft>
+
+条件は、フレームを含めたv0.4のモデルで、工具の先端に10 Nの力をかけています（FieldCraft 0.10.1）。
+
+![PCB専用CNC v0.4 の剛性解析。Zに10 N、Yに10 N、1次の揺れの3つの結果](/images/diy-cnc/stiffness.jpg)
+
+| 条件 | 結果 |
+|---|---|
+| Zに10 N（下から押す） | Z方向 0.77 µm/N（そのときYに 0.10） |
+| Yに10 N | Y方向 0.35 µm/N |
+| 固有振動 | 1次 61 Hz、2次 106 Hz |
+
+たとえばZ方向では、工具の先端を10 Nで押すと約7.7 µm逃げる計算です。
+
 ## 製作マニュアル
 
 組立手順書・加工図・穴あけのやり方・型紙を1冊にまとめた製作マニュアル（v0.4、2026年11月24日版、88ページ）を置いておきます。
@@ -102,6 +133,17 @@ Claudeが作ったSolidCraftの3Dモデル（v0.4）です。ドラッグで回�
 
 部品表をもとに、Amazon、AliExpress、ミスミ、モノタロウで買いました。
 総額は約15万円です。
+
+<div class="photos">
+
+![Amazonの注文履歴。ボール盤、NEMA17ステッピングモータ、MDF板、Y端子、エンドストップ](/images/diy-cnc/buy-amazon.png)
+![AliExpressの注文履歴。ハトメ、Tナット、ER11コレット、FR4銅張り基板](/images/diy-cnc/buy-aliexpress.png)
+![ミスミの注文履歴。アルミフレームとアルミ板の切り板](/images/diy-cnc/buy-misumi.png)
+
+</div>
+
+Amazonではリニアガイドの注文が2件、出品者側でキャンセルされました。
+ミスミのアルミフレームとアルミ板は、長さや寸法を指定して切った状態で買っています。
 
 部品表の中に、ボール盤も入っていました。
 アルミ板やフレームに穴をあけるためです。
@@ -236,9 +278,6 @@ USBシリアル変換もESP32も、この5 V系から電源をとっているの
 
 最初に削ったのは、ADS-B（航空機が出す1090 MHzの信号）を受信するための基板です。
 アンテナとバンドパスフィルタを、電磁界シミュレータ（EMCraft）で設計しました。
-設計データは次のリポジトリにあります。
-
-<https://github.com/jijinbei/1GHz-antenna>
 
 FR4の銅張り基板を削って、パターン以外の銅を除去します。
 

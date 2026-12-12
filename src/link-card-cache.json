@@ -1,0 +1,62 @@
+{
+  "https://github.com/jijinbei/emoji-list": {
+    "title": "GitHub - jijinbei/emoji-list",
+    "description": "Contribute to jijinbei/emoji-list development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/cefeef49d4694b6666960f5d7d65749e91a34150f58f69a8d6141139121e314c/jijinbei/emoji-list"
+  },
+  "https://github.com/jijinbei/Google-LizardTypst": {
+    "title": "GitHub - jijinbei/Google-LizardTypst: A Google Slides add-on to embed beautiful formulas from Typst",
+    "description": "A Google Slides add-on to embed beautiful formulas from Typst - jijinbei/Google-LizardTypst",
+    "image": "https://opengraph.githubassets.com/1c9f4cae21f1988713b13bb65efdb316dbafd5eda5359110351c52563e2a5301/jijinbei/Google-LizardTypst"
+  },
+  "https://github.com/ONLYOFFICE/onlyoffice.github.io/pull/457": {
+    "title": "feat(plugin): Add LizardTypst for real-time Typst rendering by jijinbei · Pull Request #457 · ONLYOFFICE/onlyoffice.github.io",
+    "description": "This pull request introduces the LizardTypst plugin, a new tool for real-time Typst document rendering within  ONLYOFFICE.\nMotivation\nThis plugin is inspired by the existing Iguana LaTeX. However, ...",
+    "image": "https://opengraph.githubassets.com/232ca22e68c6760f8fb7b849dc466b6ed7fb440314d2851a0519ae995b5755db/ONLYOFFICE/onlyoffice.github.io/pull/457"
+  },
+  "https://github.com/tangency-labs/fieldcraft": {
+    "title": "GitHub - tangency-labs/fieldcraft: One open-source modeler for structures, heat and fluids, built from scratch in pure Rust: parametric part in, verified results out. Automatic all-hex and tet meshing, our own nonlinear implicit and explicit FEA, heat transfer and lattice Boltzmann CFD — every result checked against theory. For engineers and AI agents alike. Free, forever.",
+    "description": "One open-source modeler for structures, heat and fluids, built from scratch in pure Rust: parametric part in, verified results out. Automatic all-hex and tet meshing, our own nonlinear implicit and...",
+    "image": "https://repository-images.githubusercontent.com/1417656475/a6b909fc-5a90-4102-8006-93494a7dbb3d"
+  },
+  "https://qiita.com/advent-calendar/2024/typst": {
+    "title": "Typst - Qiita Advent Calendar 2024 - Qiita",
+    "description": "Calendar page for Qiita Advent Calendar 2024 regarding Typst.",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fcdn.qiita.com%2Fassets%2Fpublic%2Fadvent_calendar%2Fogp%2Fcalendar-ogp-background-f907b2eaac9198c4bcade551ab639962.jpg?ixlib=rb-4.1.1&w=1200&mark-x=144&mark-y=125&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ0eHQtYWxpZ249bGVmdCUyQ3RvcCZ0eHQtY29sb3I9JTIzRkZGRkZGJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1wYWQ9MCZ0eHQtc2l6ZT01NiZ0eHQ9VHlwc3QlMjBBZHZlbnQlMjBDYWxlbmRhciUyMDIwMjQmdz04OTYmaD0zMzYmcz1jZjhkOWQwNzFiOGVmZjcyZTFiNzdiZGE1NjcwM2RkYg&blend-mode=normal&blend-x=142&blend-y=481&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ0eHQtYWxpZ249bGVmdCUyQ3RvcCZ0eHQtY29sb3I9JTIzRkZGRkZGJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTM2JnR4dD0lNDBtb25hcWEmdz04OTYmcz05YWNiZWMxZDczOWY2MzQ1MzBjZWMwYWI5ZTVlMzA4MQ&s=7748371e6aab478df2b5b735414a88c2"
+  },
+  "https://solidcraft.io": {
+    "title": "SolidCraft: free, open-source parametric 3D CAD",
+    "description": "Parametric 3D CAD for mechanical design: constrained sketches, an editable feature history, assemblies, sheet metal, drawings, and STEP import and export. Free and open source, for desktop and browser.",
+    "image": "https://solidcraft.io/brand/social-banner.png"
+  },
+  "https://speakerdeck.com/jijinbei/cnc-shitauke": {
+    "title": "AIにCNCを設計してもらったら、 人間は下請けになった",
+    "description": "CNC の Shorts を眺めてドーパミンを出すだけだった私が、AI に設計を丸投げして PCB 基板用の CNC を自作した話です。総額は約15万円、作業場所は 1K の自宅。AI の設計ミスで部品が干渉し、自分も加工ミスをして AI に謝ったところで、設計と指示は AI、買い出しと切削と謝罪は人間…",
+    "image": "https://files.speakerdeck.com/presentations/81e707ae153b42f6a3510fde02ba9841/slide_0.jpg?41647365"
+  },
+  "https://www.espressif.com/en/products/socs/esp32": {
+    "title": "ESP32 Wi-Fi & Bluetooth SoC",
+    "description": "ESP32 is a feature-rich SoC with integrated Wi-Fi and Bluetooth connectivity for a wide-range of IoT applications.",
+    "image": ""
+  },
+  "https://www.jonathanleroux.org/software/iguanatex/": {
+    "title": "IguanaTex - A Free Latex Add-In for PowerPoint on Windows and Mac",
+    "description": "",
+    "image": ""
+  },
+  "https://www.youtube.com/shorts/1OIA5mSl1o4": {
+    "title": "Multi-Axis CNC Milling | Solid Carbide End Mills in Action #Shorts",
+    "description": "YouTube · JY Best Carbide",
+    "image": "https://i.ytimg.com/vi/1OIA5mSl1o4/hq2.jpg"
+  },
+  "https://www.youtube.com/shorts/34XdUCKFA_8": {
+    "title": "Heavy-Duty CNC Face Milling | Large Metal Workpiece Machining #Shorts",
+    "description": "YouTube · JY Best Carbide",
+    "image": "https://i.ytimg.com/vi/34XdUCKFA_8/hq2.jpg"
+  },
+  "https://www.youtube.com/shorts/wZkf2ORVgjs": {
+    "title": "CNC Milling a Real Turbo Impeller at 1-Inch Scale #Shorts #satisfying",
+    "description": "YouTube · Ex Studio",
+    "image": "https://i.ytimg.com/vi/wZkf2ORVgjs/hq2.jpg"
+  }
+}

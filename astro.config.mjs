@@ -2,12 +2,13 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import remarkLinkCard from './src/plugins/remark-link-card.mjs';
 
 export default defineConfig({
   site: 'https://jijinbei.jp',
   integrations: [sitemap()],
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkLinkCard],
     rehypePlugins: [rehypeKatex],
     remarkRehype: {
       footnoteLabel: '脚注',
