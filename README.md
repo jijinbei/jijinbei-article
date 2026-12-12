@@ -19,6 +19,7 @@ draft: false   # true なら公開しない
 
 - 画像: `public/images/<slug>/xxx.png` に置き、`![](/images/<slug>/xxx.png)`
 - 脚注: `本文[^1]` と `[^1]: 注釈`
+- 図: ` ```mermaid ` のコードブロックは [Mermaid](https://mermaid.js.org/) の図になる（ブラウザで描画。ライト/ダークに追従）
 - リンクカード: URL だけの段落（前後に空行を入れた `<https://...>`）はカードになる。OGP はビルド時に取得して `src/link-card-cache.json` に保存する（取り直すときはその URL の項目を消す）。取得できない URL は普通のリンクのまま
 - 注意書き: `<div class="msg">` / `<div class="msg alert">`（中身の前後に空行）
 

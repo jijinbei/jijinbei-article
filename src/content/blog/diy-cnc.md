@@ -246,10 +246,16 @@ Kernel/VMで発表する前日です。
 USBシリアル変換もESP32も、この5 V系から電源をとっているので、PCから見えなかったわけです。
 ソフトのドライバではなく、物理のドライバ（基板）の不良です。
 
-```
-外部電源 24V ──> [24V→5V 変換] ──> [5V→3.3V 変換] ──> ESP32
-                      │ ここが出ていない（0V）
-                      └──> USBシリアル変換 <── USB（PC）
+```mermaid
+flowchart LR
+  PSU["外部電源 24V"] --> DC5["24V→5V 変換"]
+  DC5 -. "5V（0Vになっていた）" .-> DC3["5V→3.3V 変換"]
+  DC3 --> ESP["ESP32"]
+  DC5 -. "5V（0Vになっていた）" .-> USB["USB<br>シリアル変換"]
+  PC["PC"] -- "USB" --> USB
+  USB --> ESP
+  classDef broken stroke:#cf222e,stroke-width:3px
+  class DC5 broken
 ```
 
 <div class="msg alert">
